@@ -41,5 +41,11 @@
       <summary>Inactive Window Desaturation %</summary>
     </key>
 
+    <key name="border-hide-on-grab" type="s">
+      <default>'always-show'</default>
+      <summary>Hide Border During Window Grab</summary>
+      <description>When to hide the active-window border during interactive move/resize operations. Allowed values: always-show, drag, resize, both.</description>
+    </key>
+
   </schema>
 </schemalist>
