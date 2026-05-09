@@ -87,6 +87,40 @@ export default class FocusPreferences extends ExtensionPreferences {
         borderGroup.add(radiusRow);
         settings.bind('border-radius', radiusRow, 'value', 0);
 
+        // 1-6. Hide on grab (move/resize)
+        const HIDE_ON_GRAB_VALUES = ['always-show', 'drag', 'resize', 'both'];
+
+        const hideOnGrabRow = new Adw.ComboRow({
+            title: _('Hide Border During'),
+            subtitle: _('Hide the border while the window is being moved or resized'),
+            model: Gtk.StringList.new([
+                _('Always Show'),
+                _('Hide on Drag'),
+                _('Hide on Resize'),
+                _('Hide on Drag & Resize'),
+            ]),
+        });
+        borderGroup.add(hideOnGrabRow);
+
+        const initialHideIdx = HIDE_ON_GRAB_VALUES.indexOf(
+            settings.get_string('border-hide-on-grab')
+        );
+        hideOnGrabRow.set_selected(initialHideIdx >= 0 ? initialHideIdx : 0);
+
+        hideOnGrabRow.connect('notify::selected', () => {
+            const idx = hideOnGrabRow.get_selected();
+            settings.set_string(
+                'border-hide-on-grab',
+                HIDE_ON_GRAB_VALUES[idx] ?? 'always-show'
+            );
+        });
+
+        settings.connect('changed::border-hide-on-grab', () => {
+            const idx = HIDE_ON_GRAB_VALUES.indexOf(
+                settings.get_string('border-hide-on-grab')
+            );
+            hideOnGrabRow.set_selected(idx >= 0 ? idx : 0);
+        });
 
         // ==========================================
         // 2. 비활성창 스타일 (Inactive Window) - % 단위 통일
